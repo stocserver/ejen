@@ -54,11 +54,12 @@ export default function AgeGate() {
     >
       <div className="w-full max-w-md text-center text-cream">
         <Image
-          src="/images/logo.png"
+          src="/images/logo-wordmark.png"
           alt="EJEN"
-          width={120}
-          height={31}
+          width={100}
+          height={32}
           className="mx-auto brightness-0 invert"
+          loading="eager"
         />
         <p id="age-gate-title" className="eyebrow mt-10">
           {t.ageGate.title}

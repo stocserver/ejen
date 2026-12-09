@@ -45,12 +45,12 @@ export default function Brands() {
                     aria-hidden
                     className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(176,141,87,0.35),transparent_65%)]"
                   />
-                  <span className="font-display relative text-5xl tracking-[0.25em] text-amber">{brand.name}</span>
+                  <span className="font-wordmark relative text-5xl tracking-[0.25em] text-amber">{brand.name}</span>
                   <span className="relative text-[11px] tracking-[0.3em] text-cream/60 uppercase">{brand.origin.en}</span>
                 </div>
                 <div className="flex flex-col justify-center gap-4 p-8 sm:p-10">
                   <p className="text-sm font-medium text-amber">{brand.kind[locale]}</p>
-                  <h3 className="font-display text-3xl">{brand.name}</h3>
+                  <h3 className="font-wordmark text-3xl">{brand.name}</h3>
                   <p className="leading-relaxed text-ink/70">{brand.description[locale]}</p>
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <Link href="/contact" className="btn-primary">

@@ -166,3 +166,34 @@ describe("about-contact", () => {
     });
   }
 });
+
+const PAGES = ["/", "/brands", "/about", "/contact"];
+
+describe("site", () => {
+  for (const [prefix, locale] of LOCALES) {
+    for (const page of PAGES) {
+      const path = page === "/" ? prefix || "/" : `${prefix}${page}`;
+      it(`${path} is localized, canonical, and free of stale claims`, async () => {
+        const body = await html(path);
+        assert.match(body, new RegExp(`<html lang="${locale}"`));
+        assert.ok(body.includes('rel="canonical" href="https://e-jen.com'), "canonical link");
+        assert.doesNotMatch(body, /(?<![-\w])ejen\.com/i, "wrong domain ejen.com");
+        assert.doesNotMatch(body, /North America/i, "stale market claim");
+      });
+    }
+  }
+
+  it("sitemap.xml lists all 12 localized pages", async () => {
+    const res = await get("/sitemap.xml");
+    assert.equal(res.status, 200);
+    const locs = (await res.text()).match(/<loc>[^<]+<\/loc>/g) || [];
+    assert.equal(locs.length, 12);
+    for (const loc of locs) assert.match(loc, /^<loc>https:\/\/e-jen\.com\//);
+  });
+
+  it("robots.txt points to the sitemap", async () => {
+    const res = await get("/robots.txt");
+    assert.equal(res.status, 200);
+    assert.ok((await res.text()).includes("Sitemap: https://e-jen.com/sitemap.xml"));
+  });
+});

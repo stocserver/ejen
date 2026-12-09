@@ -72,3 +72,8 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Latin-only brand marks (e.g. "SPEY", initials) keep the serif in every language. */
+.font-wordmark {
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+}

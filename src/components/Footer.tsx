@@ -13,9 +13,9 @@ export default function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
         <div className="max-w-xs">
           <Image
-            src="/images/logo.png"
+            src="/images/logo-wordmark.png"
             alt="EJEN Company Limited"
-            width={110}
+            width={88}
             height={28}
             className="brightness-0 invert"
           />

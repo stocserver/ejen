@@ -91,18 +91,19 @@ export default function Home() {
 
       {/* Featured brand */}
       <section className="bg-sand/60 py-20 sm:py-28">
-        <div className="container-x grid overflow-hidden rounded-2xl bg-ink text-cream lg:grid-cols-2">
+        <div className="container-x">
+        <div className="grid overflow-hidden rounded-2xl bg-ink text-cream lg:grid-cols-2">
           <div className="relative flex min-h-[280px] flex-col items-center justify-center gap-3 p-10 text-center sm:min-h-[360px]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(176,141,87,0.35),transparent_60%)]"
             />
-            <span className="font-display relative text-6xl tracking-[0.25em] text-amber sm:text-7xl">{brand.name}</span>
+            <span className="font-wordmark relative text-6xl tracking-[0.25em] text-amber sm:text-7xl">{brand.name}</span>
             <span className="relative text-xs tracking-[0.3em] text-cream/60 uppercase">{brand.kind.en}</span>
           </div>
           <div className="flex flex-col justify-center gap-6 border-t border-cream/10 p-10 sm:p-14 lg:border-t-0 lg:border-l">
             <p className="eyebrow">{h.featuredEyebrow}</p>
-            <h2 className="font-display text-4xl">{brand.name}</h2>
+            <h2 className="font-wordmark text-4xl">{brand.name}</h2>
             <p className="leading-relaxed text-cream/75">{brand.description[locale]}</p>
             <dl className="grid grid-cols-2 gap-6 border-y border-cream/10 py-5 text-sm">
               <div>
@@ -120,6 +121,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </div>
         </div>
       </section>
 

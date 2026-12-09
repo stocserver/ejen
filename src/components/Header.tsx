@@ -25,7 +25,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label="EJEN">
-          <Image src="/images/logo.png" alt="EJEN Company Limited" width={110} height={28} priority />
+          <Image src="/images/logo-wordmark.png" alt="EJEN Company Limited" width={88} height={28} priority />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">

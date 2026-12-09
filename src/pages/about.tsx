@@ -52,7 +52,7 @@ export default function About() {
               <div key={office.id} className="flex items-start gap-5 rounded-2xl bg-cream p-7 ring-1 ring-ink/5">
                 <span
                   aria-hidden
-                  className="font-display flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-lg text-amber"
+                  className="font-wordmark flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-lg text-amber"
                 >
                   {initials(office.contactName)}
                 </span>
