@@ -27,6 +27,71 @@ export const vi: Dictionary = {
     denied: "Rất tiếc, bạn cần đủ tuổi uống rượu theo quy định để truy cập trang này.",
     note: "Khi tiếp tục, bạn xác nhận mình đã đủ tuổi uống rượu theo quy định tại quốc gia của bạn.",
   },
+  meta: {
+    home: {
+      title: "EJEN | Đại lý thương hiệu rượu và thực phẩm tại Việt Nam",
+      description:
+        "EJEN là đại lý các thương hiệu rượu và thực phẩm tại Việt Nam, trong đó có rượu whisky mạch nha đơn Scotland SPEY, với dịch vụ phân phối nội địa và xuất khẩu.",
+    },
+  },
+  home: {
+    heroEyebrow: "EJEN Company Limited · TP. Hồ Chí Minh",
+    heroTitle: "Đối tác phân phối rượu và thực phẩm của bạn tại Việt Nam",
+    heroSubtitle:
+      "Chúng tôi là đại lý các thương hiệu rượu và thực phẩm tại Việt Nam, cung cấp cho khách hàng thương mại, nhà hàng – khách sạn và hỗ trợ xuất khẩu.",
+    heroBrandsCta: "Xem thương hiệu",
+    heroFacts: [
+      { label: "Đại lý", value: "Rượu · Thực phẩm" },
+      { label: "Văn phòng", value: "TP. Hồ Chí Minh · Đài Trung" },
+      { label: "Kinh doanh", value: "Nội địa · Xuất khẩu" },
+    ],
+    pillarsEyebrow: "Lĩnh vực hoạt động",
+    pillarsTitle: "Hai mảng đại lý",
+    pillars: [
+      {
+        title: "Đại lý rượu",
+        text: "Đại diện các thương hiệu rượu nhập khẩu tại Việt Nam, khởi đầu với rượu whisky mạch nha đơn Scotland SPEY.",
+      },
+      {
+        title: "Đại lý thực phẩm",
+        text: "Đồ uống, đồ ăn vặt, thực phẩm đông lạnh và thực phẩm đóng gói cho khách hàng thương mại trong và ngoài nước.",
+      },
+    ],
+    featuredEyebrow: "Thương hiệu tiêu biểu",
+    featuredCta: "Hỏi về SPEY",
+    originLabel: "Xuất xứ",
+    kindLabel: "Loại",
+    servicesEyebrow: "Nội địa & xuất khẩu",
+    servicesTitle: "Một đối tác cho cả thị trường trong nước và quốc tế",
+    services: [
+      {
+        title: "Phân phối nội địa",
+        text: "Cung cấp các thương hiệu chúng tôi đại diện cho nhà bán lẻ, nhà phân phối và khách hàng nhà hàng – khách sạn tại Việt Nam.",
+      },
+      {
+        title: "Xuất khẩu",
+        text: "Cung cấp hàng cho khách mua ở nước ngoài và hỗ trợ trong suốt quá trình xuất khẩu.",
+      },
+    ],
+    whyEyebrow: "Vì sao chọn EJEN",
+    whyTitle: "Vì sao hợp tác với EJEN",
+    why: [
+      {
+        title: "Văn phòng tại Việt Nam và Đài Loan",
+        text: "Đội ngũ tại TP. Hồ Chí Minh và Đài Trung, làm việc bằng tiếng Việt, tiếng Trung hoặc tiếng Anh.",
+      },
+      {
+        title: "Am hiểu kênh phân phối",
+        text: "Chúng tôi hiểu thị trường Việt Nam cùng các kênh thương mại và nhà hàng – khách sạn.",
+      },
+      {
+        title: "Nội địa và xuất khẩu tại một nơi",
+        text: "Một đầu mối cho cả bán hàng tại Việt Nam và giao hàng ra nước ngoài.",
+      },
+    ],
+    closingTitle: "Bạn đang tìm nhà cung cấp tại Việt Nam?",
+    closingText: "Hãy cho chúng tôi biết nhu cầu của bạn, chúng tôi sẽ phản hồi với các lựa chọn phù hợp.",
+  },
   contact: {
     inquirySubject: "Yêu cầu báo giá từ e-jen.com",
     inquiryBody: "Xin chào EJEN,\n\nTôi quan tâm đến:\n\nCông ty:\nQuốc gia:\nSố điện thoại:\n",

@@ -26,6 +26,71 @@ export const en = {
     denied: "Sorry, you must be of legal drinking age to visit this site.",
     note: "By entering, you confirm you are of legal drinking age in your country.",
   },
+  meta: {
+    home: {
+      title: "EJEN | Spirits & Food Brand Agent in Vietnam",
+      description:
+        "EJEN represents spirits and food brands in Vietnam, including SPEY Single Malt Scotch Whisky, with domestic distribution and export services.",
+    },
+  },
+  home: {
+    heroEyebrow: "EJEN Company Limited · Ho Chi Minh City",
+    heroTitle: "Your partner for spirits and food brands in Vietnam",
+    heroSubtitle:
+      "We represent spirits and food brands in Vietnam, supplying trade and food-service customers and supporting export.",
+    heroBrandsCta: "View our brands",
+    heroFacts: [
+      { label: "Agency", value: "Spirits · Food" },
+      { label: "Offices", value: "Ho Chi Minh City · Taichung" },
+      { label: "Sales", value: "Domestic · Export" },
+    ],
+    pillarsEyebrow: "What we do",
+    pillarsTitle: "Two areas of agency",
+    pillars: [
+      {
+        title: "Spirits agency",
+        text: "Imported spirits represented in Vietnam, starting with SPEY Single Malt Scotch Whisky.",
+      },
+      {
+        title: "Food agency",
+        text: "Beverages, snacks, frozen and packaged food for trade customers in Vietnam and abroad.",
+      },
+    ],
+    featuredEyebrow: "Featured brand",
+    featuredCta: "Ask about SPEY",
+    originLabel: "Origin",
+    kindLabel: "Category",
+    servicesEyebrow: "Domestic & export",
+    servicesTitle: "One partner for selling in Vietnam and abroad",
+    services: [
+      {
+        title: "Domestic sales in Vietnam",
+        text: "We supply retailers, distributors and food-service customers in Vietnam with the brands we represent.",
+      },
+      {
+        title: "Export",
+        text: "We supply overseas buyers and support them through the export process.",
+      },
+    ],
+    whyEyebrow: "Why EJEN",
+    whyTitle: "Why work with EJEN",
+    why: [
+      {
+        title: "Offices in Vietnam and Taiwan",
+        text: "Teams in Ho Chi Minh City and Taichung, working with you in Vietnamese, Chinese or English.",
+      },
+      {
+        title: "Local channel knowledge",
+        text: "We know the Vietnamese market and its trade and food-service channels.",
+      },
+      {
+        title: "Domestic and export in one place",
+        text: "One contact for selling in Vietnam and for shipping abroad.",
+      },
+    ],
+    closingTitle: "Looking for a supplier in Vietnam?",
+    closingText: "Tell us what you need and we will get back to you with options.",
+  },
   contact: {
     inquirySubject: "Inquiry from e-jen.com",
     inquiryBody: "Hello EJEN,\n\nI am interested in:\n\nCompany:\nCountry:\nPhone:\n",

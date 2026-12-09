@@ -84,3 +84,23 @@ describe("shell", () => {
     assert.ok(body.includes('href="/about"'), "link to en about");
   });
 });
+
+const HERO_TITLE = {
+  en: "Your partner for spirits and food brands in Vietnam",
+  vi: "Đối tác phân phối rượu và thực phẩm của bạn tại Việt Nam",
+  "zh-TW": "您在越南的酒品與食品代理夥伴",
+};
+
+describe("home", () => {
+  for (const [prefix, locale] of LOCALES) {
+    it(`home ${prefix || "/"} shows the positioning, SPEY and SEO links`, async () => {
+      const body = await html(prefix || "/");
+      assert.ok(body.includes(HERO_TITLE[locale]), "hero title");
+      assert.ok(body.includes("SPEY"), "featured brand");
+      assert.ok(body.includes(`rel="canonical" href="https://e-jen.com${prefix || "/"}"`), "canonical");
+      assert.ok(body.includes('hrefLang="vi" href="https://e-jen.com/vi"') || body.includes('hreflang="vi" href="https://e-jen.com/vi"'), "hreflang vi");
+      assert.match(body, /hrefLang="x-default"|hreflang="x-default"/);
+      assert.ok(body.includes('"url":"https://e-jen.com"'), "Organization JSON-LD url");
+    });
+  }
+});
