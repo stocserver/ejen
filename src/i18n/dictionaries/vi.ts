@@ -38,6 +38,16 @@ export const vi: Dictionary = {
       description:
         "Các thương hiệu rượu và thực phẩm do EJEN đại diện tại Việt Nam: rượu whisky mạch nha đơn Scotland SPEY cùng đồ uống, đồ ăn vặt, thực phẩm đông lạnh và đóng gói.",
     },
+    about: {
+      title: "Giới thiệu | EJEN",
+      description:
+        "EJEN Company Limited là đại lý thương hiệu rượu và thực phẩm tại Việt Nam, có văn phòng tại TP. Hồ Chí Minh và Đài Trung.",
+    },
+    contact: {
+      title: "Liên hệ | EJEN",
+      description:
+        "Liên hệ EJEN tại TP. Hồ Chí Minh hoặc Đài Trung để được tư vấn về rượu whisky SPEY và các sản phẩm thực phẩm.",
+    },
   },
   brands: {
     heroEyebrow: "Thương hiệu",
@@ -114,7 +124,40 @@ export const vi: Dictionary = {
     closingTitle: "Bạn đang tìm nhà cung cấp tại Việt Nam?",
     closingText: "Hãy cho chúng tôi biết nhu cầu của bạn, chúng tôi sẽ phản hồi với các lựa chọn phù hợp.",
   },
+  about: {
+    heroEyebrow: "Về EJEN",
+    heroTitle: "Đại lý thương hiệu rượu và thực phẩm tại Việt Nam",
+    heroText:
+      "EJEN Company Limited là đại lý các thương hiệu rượu và thực phẩm tại Việt Nam, bán hàng cho khách hàng thương mại trong nước và cung cấp cho người mua ở nước ngoài.",
+    storyEyebrow: "Chúng tôi là ai",
+    storyTitle: "Kết nối Việt Nam và Đài Loan",
+    story: [
+      "EJEN hợp tác với các chủ thương hiệu đang tìm kiếm một đối tác đáng tin cậy tại Việt Nam. Chúng tôi đại diện sản phẩm của họ, phụ trách phân phối đến nhà bán lẻ, nhà phân phối, khách hàng nhà hàng – khách sạn và hỗ trợ các đơn hàng xuất khẩu.",
+      "Mảng đại lý rượu của chúng tôi có rượu whisky mạch nha đơn Scotland SPEY. Mảng đại lý thực phẩm gồm đồ uống, đồ ăn vặt, thực phẩm đông lạnh và thực phẩm đóng gói.",
+      "Với văn phòng tại TP. Hồ Chí Minh và Đài Trung, chúng tôi làm việc với đối tác bằng tiếng Việt, tiếng Trung và tiếng Anh.",
+    ],
+    officesEyebrow: "Văn phòng",
+    officesTitle: "Hai văn phòng, một đội ngũ",
+    leadershipEyebrow: "Ban lãnh đạo",
+    leadershipTitle: "Những người sẽ làm việc cùng bạn",
+    leaders: {
+      vietnam: "Phụ trách hoạt động kinh doanh của EJEN tại Việt Nam.",
+      taiwan: "Phụ trách văn phòng của EJEN tại Đài Loan.",
+    },
+  },
   contact: {
+    heroEyebrow: "Liên hệ",
+    heroTitle: "Hãy trao đổi về đơn hàng tiếp theo của bạn",
+    heroText:
+      "Gửi yêu cầu cho chúng tôi hoặc liên hệ trực tiếp với một trong hai văn phòng. Chúng tôi phản hồi bằng tiếng Việt, tiếng Anh hoặc tiếng Trung.",
+    inquiryTitle: "Gửi yêu cầu",
+    inquiryText:
+      "Ứng dụng email sẽ mở với một mẫu ngắn. Hãy cho chúng tôi biết sản phẩm, số lượng và nơi giao hàng bạn cần.",
+    inquiryButton: "Soạn email yêu cầu",
+    phoneLabel: "Điện thoại",
+    emailLabel: "Email",
+    addressLabel: "Địa chỉ",
+    mapLink: "Xem trên Google Maps",
     inquirySubject: "Yêu cầu báo giá từ e-jen.com",
     inquiryBody: "Xin chào EJEN,\n\nTôi quan tâm đến:\n\nCông ty:\nQuốc gia:\nSố điện thoại:\n",
   },

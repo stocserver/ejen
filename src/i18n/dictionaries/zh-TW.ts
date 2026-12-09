@@ -38,6 +38,14 @@ export const zhTW: Dictionary = {
       description:
         "EJEN 在越南代理的酒品與食品品牌：SPEY 蘇格蘭單一麥芽威士忌，以及飲料、零食、冷凍與包裝食品。",
     },
+    about: {
+      title: "關於我們｜EJEN",
+      description: "EJEN Company Limited 是越南的酒品與食品品牌代理商，在胡志明市與台中設有據點。",
+    },
+    contact: {
+      title: "聯絡我們｜EJEN",
+      description: "如需詢問 SPEY 威士忌或食品產品，歡迎聯絡 EJEN 胡志明市或台中據點。",
+    },
   },
   brands: {
     heroEyebrow: "代理品牌",
@@ -113,7 +121,37 @@ export const zhTW: Dictionary = {
     closingTitle: "正在越南尋找供應商嗎？",
     closingText: "告訴我們您的需求，我們會盡快回覆合適的方案。",
   },
+  about: {
+    heroEyebrow: "關於 EJEN",
+    heroTitle: "越南的酒品與食品品牌代理商",
+    heroText: "EJEN Company Limited 在越南代理酒品與食品品牌，供貨給越南內銷通路客戶，也供應海外買家。",
+    storyEyebrow: "我們是誰",
+    storyTitle: "連結越南與台灣",
+    story: [
+      "EJEN 與想在越南找到可靠夥伴的品牌商合作。我們代理他們的產品，負責銷往零售商、經銷商與餐飲客戶，並協助外銷訂單。",
+      "酒品代理方面，我們代理 SPEY 蘇格蘭單一麥芽威士忌；食品代理則涵蓋飲料、零食、冷凍食品與包裝食品。",
+      "我們在胡志明市與台中設有據點，可以用越南文、中文和英文與合作夥伴溝通。",
+    ],
+    officesEyebrow: "據點",
+    officesTitle: "兩個據點，同一個團隊",
+    leadershipEyebrow: "經營團隊",
+    leadershipTitle: "與您合作的團隊",
+    leaders: {
+      vietnam: "負責 EJEN 在越南的業務。",
+      taiwan: "負責 EJEN 台灣據點。",
+    },
+  },
   contact: {
+    heroEyebrow: "聯絡我們",
+    heroTitle: "聊聊您的下一筆訂單",
+    heroText: "歡迎寄送詢價，或直接聯絡任一據點。我們可用中文、越南文或英文回覆。",
+    inquiryTitle: "寄送詢價",
+    inquiryText: "點擊後會開啟您的電子郵件並附上簡短範本，請告訴我們您需要的產品、數量與目的地。",
+    inquiryButton: "撰寫詢價信",
+    phoneLabel: "電話",
+    emailLabel: "Email",
+    addressLabel: "地址",
+    mapLink: "在 Google 地圖查看",
     inquirySubject: "來自 e-jen.com 的詢價",
     inquiryBody: "EJEN 您好：\n\n我想詢問的產品：\n\n公司名稱：\n國家：\n電話：\n",
   },

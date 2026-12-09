@@ -37,6 +37,15 @@ export const en = {
       description:
         "Spirits and food brands represented by EJEN in Vietnam: SPEY Single Malt Scotch Whisky, plus beverages, snacks, frozen and packaged food.",
     },
+    about: {
+      title: "About Us | EJEN",
+      description:
+        "EJEN Company Limited is a spirits and food brand agent in Vietnam with offices in Ho Chi Minh City and Taichung.",
+    },
+    contact: {
+      title: "Contact | EJEN",
+      description: "Contact EJEN in Ho Chi Minh City or Taichung for inquiries about SPEY whisky and food products.",
+    },
   },
   brands: {
     heroEyebrow: "Our brands",
@@ -113,7 +122,39 @@ export const en = {
     closingTitle: "Looking for a supplier in Vietnam?",
     closingText: "Tell us what you need and we will get back to you with options.",
   },
+  about: {
+    heroEyebrow: "About EJEN",
+    heroTitle: "A brand agent for spirits and food in Vietnam",
+    heroText:
+      "EJEN Company Limited represents spirits and food brands in Vietnam, selling to domestic trade customers and supplying buyers abroad.",
+    storyEyebrow: "Who we are",
+    storyTitle: "Connecting Vietnam and Taiwan",
+    story: [
+      "EJEN works with brand owners who want a reliable partner in Vietnam. We represent their products, handle distribution to retailers, distributors and food-service customers, and support export orders.",
+      "Our spirits agency includes SPEY Single Malt Scotch Whisky. Our food agency covers beverages, snacks, frozen and packaged food.",
+      "With offices in Ho Chi Minh City and Taichung, we work with partners in Vietnamese, Chinese and English.",
+    ],
+    officesEyebrow: "Our offices",
+    officesTitle: "Two offices, one team",
+    leadershipEyebrow: "Leadership",
+    leadershipTitle: "The people you will work with",
+    leaders: {
+      vietnam: "Leads EJEN's business in Vietnam.",
+      taiwan: "Leads EJEN's office in Taiwan.",
+    },
+  },
   contact: {
+    heroEyebrow: "Contact",
+    heroTitle: "Let's talk about your next order",
+    heroText: "Send us an inquiry or contact either office directly. We reply in English, Vietnamese or Chinese.",
+    inquiryTitle: "Send an inquiry",
+    inquiryText:
+      "Your email app will open with a short template. Tell us the products, quantities and destination you have in mind.",
+    inquiryButton: "Write an inquiry email",
+    phoneLabel: "Phone",
+    emailLabel: "Email",
+    addressLabel: "Address",
+    mapLink: "View on Google Maps",
     inquirySubject: "Inquiry from e-jen.com",
     inquiryBody: "Hello EJEN,\n\nI am interested in:\n\nCompany:\nCountry:\nPhone:\n",
   },

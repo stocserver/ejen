@@ -128,3 +128,41 @@ describe("brands", () => {
     for (const f of photos) assert.ok(statSync(new URL(f, dir)).size <= 307200, `${f} is too large`);
   });
 });
+
+const ABOUT_TITLE = { en: "About Us | EJEN", vi: "Giới thiệu | EJEN", "zh-TW": "關於我們｜EJEN" };
+
+const INQUIRY_SUBJECT = {
+  vi: "Yêu cầu báo giá từ e-jen.com",
+  "zh-TW": "來自 e-jen.com 的詢價",
+};
+
+describe("about-contact", () => {
+  for (const [prefix, locale] of LOCALES) {
+    it(`about ${prefix}/about is localized and names both vice presidents`, async () => {
+      const body = await html(`${prefix}/about`);
+      const escaped = ABOUT_TITLE[locale].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      assert.match(body, new RegExp(`<title[^>]*>${escaped}</title>`), "localized title");
+      assert.ok(body.includes("Hong Dao Ngo"));
+      assert.ok(body.includes("Ivy Chuang"));
+    });
+
+    it(`contact ${prefix}/contact links phone, email and map`, async () => {
+      const body = await html(`${prefix}/contact`);
+      assert.ok(body.includes("tel:+886912621915"), "Taiwan phone");
+      assert.ok(body.includes("mailto:poisonivy731@gmail.com"), "Taiwan email");
+      assert.ok(body.includes("https://www.google.com/maps/search/?api=1&amp;query=36%2F27%2F48"), "Vietnam map link");
+    });
+  }
+
+  for (const [prefix, locale] of LOCALES.filter(([, l]) => l !== "en")) {
+    it(`inquiry mailto on ${prefix}/contact is percent-encoded`, async () => {
+      const body = await html(`${prefix}/contact`);
+      const match = body.match(/href="(mailto:hongdaongo@gmail\.com\?[^"]+)"/);
+      assert.ok(match, "inquiry mailto link present");
+      const href = match[1].replaceAll("&amp;", "&");
+      assert.match(href, /^[\x21-\x7e]+$/, "only printable ASCII");
+      const subject = new URLSearchParams(href.split("?")[1]).get("subject");
+      assert.equal(subject, INQUIRY_SUBJECT[locale]);
+    });
+  }
+});
