@@ -6,16 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:smoke": "node --test scripts/smoke.test.mjs"
   },
   "dependencies": {
-    "chart.js": "^4.5.0",
-    "chartjs-chart-geo": "^4.3.4",
     "next": "15.4.6",
     "react": "19.1.0",
-    "react-chartjs-2": "^5.3.0",
-    "react-dom": "19.1.0",
-    "world-atlas": "^2.0.2"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
