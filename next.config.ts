@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Self-contained server bundle for the Coolify Docker image (see Dockerfile).
   output: "standalone",
+  // Inlined at build time; the footer hydrates with this year, then updates (see Footer.tsx).
+  env: {
+    BUILD_YEAR: String(new Date().getFullYear()),
+  },
   // English has no prefix; Vietnamese and Traditional Chinese live under /vi and /zh-TW.
   i18n: {
     locales: ["en", "vi", "zh-TW"],

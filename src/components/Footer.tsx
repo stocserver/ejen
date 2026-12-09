@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { NAV_ITEMS } from "@/components/Header";
 import { offices } from "@/data/offices";
 import { useLocale, useT } from "@/i18n";
 
+// Pages are pre-rendered at build time: start from the build year (identical on server and
+// client, so hydration matches) and move to the visitor's current year after mount.
+const BUILD_YEAR = Number(process.env.BUILD_YEAR);
+
 export default function Footer() {
   const t = useT();
   const locale = useLocale();
+  const [year, setYear] = useState(BUILD_YEAR);
+
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="bg-ink text-cream/70">
@@ -54,7 +62,7 @@ export default function Footer() {
         <div className="container-x flex flex-col gap-2 py-6 text-xs md:flex-row md:items-center md:justify-between">
           <p>{t.footer.responsible}</p>
           <p>
-            © {new Date().getFullYear()} EJEN Company Limited. {t.footer.rights}
+            © {year} EJEN Company Limited. {t.footer.rights}
           </p>
         </div>
       </div>

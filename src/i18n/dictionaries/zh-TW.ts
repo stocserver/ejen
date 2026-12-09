@@ -61,7 +61,7 @@ export const zhTW: Dictionary = {
   foodCategories: {
     beverages: { title: "飲料", description: "果汁、茶、咖啡與汽水等飲品。" },
     snacks: { title: "零食", description: "洋芋片、堅果與甜點零食。" },
-    frozenFood: { title: "冷凍食品", description: "冷凍肉品、海鮮與蔬菜。" },
+    frozenFood: { title: "冷凍食品", description: "冷凍調理食品、蔬菜與海鮮。" },
     packagedFood: { title: "包裝食品", description: "即食食品與罐頭。" },
   },
   home: {
@@ -79,7 +79,7 @@ export const zhTW: Dictionary = {
     pillars: [
       {
         title: "酒品代理",
-        text: "在越南代理進口酒品，首推 SPEY 蘇格蘭單一麥芽威士忌。",
+        text: "在越南代理進口酒品，包括 SPEY 蘇格蘭單一麥芽威士忌。",
       },
       {
         title: "食品代理",

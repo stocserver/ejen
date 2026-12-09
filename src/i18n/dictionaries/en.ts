@@ -61,7 +61,7 @@ export const en = {
   foodCategories: {
     beverages: { title: "Beverages", description: "Juices, tea, coffee and soft drinks." },
     snacks: { title: "Snacks", description: "Chips, nuts and sweet treats." },
-    frozenFood: { title: "Frozen food", description: "Frozen meat, seafood and vegetables." },
+    frozenFood: { title: "Frozen food", description: "Frozen meals, vegetables and seafood." },
     packagedFood: { title: "Packaged food", description: "Instant food and canned goods." },
   },
   home: {

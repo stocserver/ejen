@@ -197,3 +197,20 @@ describe("site", () => {
     assert.ok((await res.text()).includes("Sitemap: https://e-jen.com/sitemap.xml"));
   });
 });
+
+describe("copy rules", () => {
+  it("zh-TW spirits copy is informational, not promotional (no 首推)", async () => {
+    for (const page of PAGES) {
+      const body = await html(page === "/" ? "/zh-TW" : `/zh-TW${page}`);
+      assert.ok(!body.includes("首推"), `${page} contains 首推`);
+    }
+  });
+
+  it("frozen category keeps the original scope (meals, vegetables, seafood; no meat claim)", async () => {
+    const en = await html("/brands");
+    assert.ok(en.includes("Frozen meals, vegetables and seafood."));
+    assert.doesNotMatch(en, /frozen meat/i);
+    assert.ok(!(await html("/vi/brands")).includes("Thịt, hải sản"), "vi meat claim");
+    assert.ok(!(await html("/zh-TW/brands")).includes("冷凍肉品"), "zh-TW meat claim");
+  });
+});

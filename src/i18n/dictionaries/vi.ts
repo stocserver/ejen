@@ -63,7 +63,7 @@ export const vi: Dictionary = {
   foodCategories: {
     beverages: { title: "Đồ uống", description: "Nước trái cây, trà, cà phê và nước giải khát." },
     snacks: { title: "Đồ ăn vặt", description: "Snack khoai tây, các loại hạt và đồ ngọt." },
-    frozenFood: { title: "Thực phẩm đông lạnh", description: "Thịt, hải sản và rau củ đông lạnh." },
+    frozenFood: { title: "Thực phẩm đông lạnh", description: "Món ăn, rau củ và hải sản đông lạnh." },
     packagedFood: { title: "Thực phẩm đóng gói", description: "Thực phẩm ăn liền và đồ hộp." },
   },
   home: {
