@@ -104,3 +104,27 @@ describe("home", () => {
     });
   }
 });
+
+const FOOD_TITLES = {
+  en: ["Beverages", "Snacks", "Frozen food", "Packaged food"],
+  vi: ["Đồ uống", "Đồ ăn vặt", "Thực phẩm đông lạnh", "Thực phẩm đóng gói"],
+  "zh-TW": ["飲料", "零食", "冷凍食品", "包裝食品"],
+};
+
+describe("brands", () => {
+  for (const [prefix, locale] of LOCALES) {
+    it(`brands ${prefix}/brands lists SPEY and the food categories`, async () => {
+      const body = await html(`${prefix}/brands`);
+      assert.ok(body.includes("SPEY"), "SPEY card");
+      for (const title of FOOD_TITLES[locale]) assert.ok(body.includes(title), `food category ${title}`);
+    });
+  }
+
+  it("category photos are web-sized (<= 300 KB)", async () => {
+    const { readdirSync, statSync } = await import("node:fs");
+    const dir = new URL("../public/images/", import.meta.url);
+    const photos = readdirSync(dir).filter((f) => f.endsWith("-category.jpg"));
+    assert.equal(photos.length, 4);
+    for (const f of photos) assert.ok(statSync(new URL(f, dir)).size <= 307200, `${f} is too large`);
+  });
+});

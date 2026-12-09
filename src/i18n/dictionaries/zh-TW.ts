@@ -33,6 +33,28 @@ export const zhTW: Dictionary = {
       description:
         "EJEN 在越南代理酒品與食品品牌，包括 SPEY 蘇格蘭單一麥芽威士忌，提供越南內銷通路與外銷服務。",
     },
+    brands: {
+      title: "代理品牌｜EJEN",
+      description:
+        "EJEN 在越南代理的酒品與食品品牌：SPEY 蘇格蘭單一麥芽威士忌，以及飲料、零食、冷凍與包裝食品。",
+    },
+  },
+  brands: {
+    heroEyebrow: "代理品牌",
+    heroTitle: "我們代理的品牌",
+    heroText: "供應越南及海外通路客戶的酒品與食品。",
+    spiritsEyebrow: "酒品",
+    spiritsTitle: "酒品代理",
+    foodEyebrow: "食品與飲料",
+    foodTitle: "食品代理",
+    foodText: "我們供應四大類食品與飲料，現貨與品項請直接與我們聯繫。",
+    inquire: "詢價",
+  },
+  foodCategories: {
+    beverages: { title: "飲料", description: "果汁、茶、咖啡與汽水等飲品。" },
+    snacks: { title: "零食", description: "洋芋片、堅果與甜點零食。" },
+    frozenFood: { title: "冷凍食品", description: "冷凍肉品、海鮮與蔬菜。" },
+    packagedFood: { title: "包裝食品", description: "即食食品與罐頭。" },
   },
   home: {
     heroEyebrow: "EJEN Company Limited · 越南胡志明市",

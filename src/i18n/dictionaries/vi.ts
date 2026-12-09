@@ -33,6 +33,28 @@ export const vi: Dictionary = {
       description:
         "EJEN là đại lý các thương hiệu rượu và thực phẩm tại Việt Nam, trong đó có rượu whisky mạch nha đơn Scotland SPEY, với dịch vụ phân phối nội địa và xuất khẩu.",
     },
+    brands: {
+      title: "Thương hiệu | EJEN",
+      description:
+        "Các thương hiệu rượu và thực phẩm do EJEN đại diện tại Việt Nam: rượu whisky mạch nha đơn Scotland SPEY cùng đồ uống, đồ ăn vặt, thực phẩm đông lạnh và đóng gói.",
+    },
+  },
+  brands: {
+    heroEyebrow: "Thương hiệu",
+    heroTitle: "Các thương hiệu chúng tôi đại diện",
+    heroText: "Rượu và thực phẩm cho khách hàng thương mại trong nước và quốc tế.",
+    spiritsEyebrow: "Rượu",
+    spiritsTitle: "Đại lý rượu",
+    foodEyebrow: "Thực phẩm & đồ uống",
+    foodTitle: "Đại lý thực phẩm",
+    foodText: "Chúng tôi cung cấp thực phẩm và đồ uống thuộc bốn nhóm hàng. Vui lòng liên hệ để biết tình trạng hàng hiện có.",
+    inquire: "Liên hệ",
+  },
+  foodCategories: {
+    beverages: { title: "Đồ uống", description: "Nước trái cây, trà, cà phê và nước giải khát." },
+    snacks: { title: "Đồ ăn vặt", description: "Snack khoai tây, các loại hạt và đồ ngọt." },
+    frozenFood: { title: "Thực phẩm đông lạnh", description: "Thịt, hải sản và rau củ đông lạnh." },
+    packagedFood: { title: "Thực phẩm đóng gói", description: "Thực phẩm ăn liền và đồ hộp." },
   },
   home: {
     heroEyebrow: "EJEN Company Limited · TP. Hồ Chí Minh",

@@ -32,6 +32,28 @@ export const en = {
       description:
         "EJEN represents spirits and food brands in Vietnam, including SPEY Single Malt Scotch Whisky, with domestic distribution and export services.",
     },
+    brands: {
+      title: "Our Brands | EJEN",
+      description:
+        "Spirits and food brands represented by EJEN in Vietnam: SPEY Single Malt Scotch Whisky, plus beverages, snacks, frozen and packaged food.",
+    },
+  },
+  brands: {
+    heroEyebrow: "Our brands",
+    heroTitle: "Brands we represent",
+    heroText: "Spirits and food for trade customers in Vietnam and abroad.",
+    spiritsEyebrow: "Spirits",
+    spiritsTitle: "Spirits agency",
+    foodEyebrow: "Food & beverage",
+    foodTitle: "Food agency",
+    foodText: "We supply food and beverage products in four categories. Contact us for current availability.",
+    inquire: "Inquire",
+  },
+  foodCategories: {
+    beverages: { title: "Beverages", description: "Juices, tea, coffee and soft drinks." },
+    snacks: { title: "Snacks", description: "Chips, nuts and sweet treats." },
+    frozenFood: { title: "Frozen food", description: "Frozen meat, seafood and vegetables." },
+    packagedFood: { title: "Packaged food", description: "Instant food and canned goods." },
   },
   home: {
     heroEyebrow: "EJEN Company Limited · Ho Chi Minh City",
