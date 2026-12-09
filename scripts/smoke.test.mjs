@@ -61,3 +61,26 @@ describe("routing", () => {
     });
   }
 });
+
+const SHELL_COPY = {
+  en: { navBrands: "Brands", responsible: "Please drink responsibly. Not for sale to persons under 18." },
+  vi: { navBrands: "Thương hiệu", responsible: "Hãy uống có trách nhiệm. Không bán cho người dưới 18 tuổi." },
+  "zh-TW": { navBrands: "代理品牌", responsible: "請理性飲酒，未滿 18 歲禁止飲酒。" },
+};
+
+describe("shell", () => {
+  for (const [prefix, locale] of LOCALES) {
+    it(`renders localized nav and footer on ${prefix || "/"}`, async () => {
+      const body = await html(prefix || "/");
+      assert.ok(body.includes(SHELL_COPY[locale].navBrands), "nav brands label");
+      assert.ok(body.includes(SHELL_COPY[locale].responsible), "responsible-drinking notice");
+      assert.ok(body.includes("tel:+84906151095"), "Vietnam office phone link");
+    });
+  }
+
+  it("language switcher keeps the current page", async () => {
+    const body = await html("/vi/about");
+    assert.ok(body.includes('href="/zh-TW/about"'), "link to zh-TW about");
+    assert.ok(body.includes('href="/about"'), "link to en about");
+  });
+});

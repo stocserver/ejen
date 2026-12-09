@@ -1,9 +1,7 @@
-import Header from '../components/Header';
 
 export default function About() {
   return (
     <div className="min-h-screen">
-      <Header />
       
       {/* Hero Section */}
       <section className="pt-20 bg-gradient-to-br from-red-50 to-orange-50 py-20">

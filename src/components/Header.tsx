@@ -1,59 +1,89 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { useState } from 'react';
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useT } from "@/i18n";
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export const NAV_ITEMS = [
+  { href: "/", key: "home" },
+  { href: "/brands", key: "brands" },
+  { href: "/about", key: "about" },
+  { href: "/contact", key: "contact" },
+] as const;
+
+export default function Header() {
+  const t = useT();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [router.asPath]);
+
+  const isActive = (href: string) => (href === "/" ? router.pathname === "/" : router.pathname.startsWith(href));
 
   return (
-    <header className="bg-white shadow-lg fixed w-full top-0 z-50 border-b border-gray-100">
-      <nav className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/images/logo.png"
-              alt="EJEN Company Limited"
-              width={120}
-              height={45}
-              className="md:mr-4"
-              priority
-            />
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-cream/90 backdrop-blur-md">
+      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+        <Link href="/" className="shrink-0" aria-label="EJEN">
+          <Image src="/images/logo.png" alt="EJEN Company Limited" width={110} height={28} priority />
+        </Link>
+
+        <nav className="hidden items-center gap-8 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`text-sm font-medium transition-colors ${isActive(item.href) ? "text-ink" : "text-ink/60 hover:text-ink"}`}
+            >
+              {t.nav[item.key]}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-6 lg:flex">
+          <LanguageSwitcher />
+          <Link href="/contact" className="btn-primary">
+            {t.cta.inquiry}
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/" className="text-gray-700 hover:text-red-600 font-medium transition-all duration-300 hover:scale-105">Home</Link>
-            <Link href="/about" className="text-gray-700 hover:text-red-600 font-medium transition-all duration-300 hover:scale-105">About</Link>
-            <Link href="/products" className="text-gray-700 hover:text-red-600 font-medium transition-all duration-300 hover:scale-105">Products</Link>
-            <Link href="/clients" className="text-gray-700 hover:text-red-600 font-medium transition-all duration-300 hover:scale-105">Our Clients</Link>
-            <Link href="/contact" className="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-0.5">Contact Us</Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-3 border-t border-gray-100 mt-4">
-            <Link href="/" className="block text-gray-700 hover:text-red-600 font-medium transition-colors duration-200 py-2">Home</Link>
-            <Link href="/about" className="block text-gray-700 hover:text-red-600 font-medium transition-colors duration-200 py-2">About</Link>
-            <Link href="/products" className="block text-gray-700 hover:text-red-600 font-medium transition-colors duration-200 py-2">Products</Link>
-            <Link href="/clients" className="block text-gray-700 hover:text-red-600 font-medium transition-colors duration-200 py-2">Our Clients</Link>
-            <Link href="/contact" className="block bg-red-600 text-white px-4 py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 text-center font-medium">Contact Us</Link>
-          </div>
-        )}
-      </nav>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? t.nav.close : t.nav.menu}
+          className="-mr-2 rounded-lg p-2 text-ink lg:hidden"
+        >
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden>
+            {open ? <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /> : <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-ink/10 bg-cream lg:hidden">
+          <nav className="container-x flex flex-col py-4">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`py-3 text-base font-medium ${isActive(item.href) ? "text-brand" : "text-ink"}`}
+              >
+                {t.nav[item.key]}
+              </Link>
+            ))}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-5">
+              <LanguageSwitcher />
+              <Link href="/contact" className="btn-primary">
+                {t.cta.inquiry}
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
-};
-
-export default Header;
+}
