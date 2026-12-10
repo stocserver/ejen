@@ -17,15 +17,7 @@ export const en = {
     pages: "Explore",
     responsible: "Please drink responsibly. Not for sale to persons under 18.",
     rights: "All rights reserved.",
-  },
-  ageGate: {
-    title: "Welcome to EJEN",
-    question: "Are you 18 or older?",
-    yes: "Yes, I am 18+",
-    no: "No",
-    denied: "Sorry, you must be of legal drinking age to visit this site.",
-    note: "By entering, you confirm you are of legal drinking age in your country.",
-  },
+  },
   meta: {
     home: {
       title: "EJEN | Spirits & Food Brand Agent in Vietnam",

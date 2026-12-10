@@ -18,15 +18,7 @@ export const zhTW: Dictionary = {
     pages: "網站導覽",
     responsible: "請理性飲酒，未滿 18 歲禁止飲酒。",
     rights: "版權所有。",
-  },
-  ageGate: {
-    title: "歡迎來到 EJEN",
-    question: "您是否已滿 18 歲？",
-    yes: "是，我已滿 18 歲",
-    no: "否",
-    denied: "抱歉，未滿法定飲酒年齡者無法瀏覽本網站。",
-    note: "繼續瀏覽即表示您已達所在國家的法定飲酒年齡。",
-  },
+  },
   meta: {
     home: {
       title: "EJEN｜越南酒品與食品品牌代理商",

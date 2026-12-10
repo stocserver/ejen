@@ -214,3 +214,15 @@ describe("copy rules", () => {
     assert.ok(!(await html("/zh-TW/brands")).includes("冷凍肉品"), "zh-TW meat claim");
   });
 });
+
+describe("no age gate", () => {
+  it("pages ship no age-confirmation code", async () => {
+    const body = await html("/");
+    const scripts = [...body.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(scripts.length > 0, "page loads scripts");
+    for (const src of scripts) {
+      const js = await (await fetch(new URL(src, BASE_URL))).text();
+      assert.ok(!js.includes("ejen-age-verified"), `${src} still contains the age gate`);
+    }
+  });
+});

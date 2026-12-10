@@ -18,15 +18,7 @@ export const vi: Dictionary = {
     pages: "Khám phá",
     responsible: "Hãy uống có trách nhiệm. Không bán cho người dưới 18 tuổi.",
     rights: "Bảo lưu mọi quyền.",
-  },
-  ageGate: {
-    title: "Chào mừng đến với EJEN",
-    question: "Bạn đã đủ 18 tuổi chưa?",
-    yes: "Có, tôi đủ 18 tuổi",
-    no: "Chưa",
-    denied: "Rất tiếc, bạn cần đủ tuổi uống rượu theo quy định để truy cập trang này.",
-    note: "Khi tiếp tục, bạn xác nhận mình đã đủ tuổi uống rượu theo quy định tại quốc gia của bạn.",
-  },
+  },
   meta: {
     home: {
       title: "EJEN | Đại lý thương hiệu rượu và thực phẩm tại Việt Nam",
