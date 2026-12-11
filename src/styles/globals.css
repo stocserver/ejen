@@ -77,3 +77,233 @@ body {
 .font-wordmark {
   font-family: var(--font-heading), Georgia, "Times New Roman", serif;
 }
+
+/* ---------- SPEY paper story (src/components/SpeyStory.tsx) ---------- */
+@layer components {
+  .story-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/30 text-cream transition-colors hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber;
+  }
+  .story-btn-main {
+    @apply h-14 w-14 border-cream bg-cream text-ink hover:bg-sand;
+  }
+}
+
+/* Fine paper grain over the whole stage. */
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .28 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.story-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--color-amber);
+  transform-origin: left;
+  animation: story-progress 5s linear both;
+}
+
+/* A scene fades in; its paper layers rise one after another (order set by --i). */
+.story-scene {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+.story-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+.story-scene .pl {
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    transform 0.4s ease-in,
+    opacity 0.3s ease-in;
+}
+.story-scene.is-active .pl {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease-out;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.story-scene .voyage {
+  transform: translateX(-560px);
+}
+.story-scene.is-active .voyage {
+  transform: none;
+  transition: transform 4.4s cubic-bezier(0.25, 0.8, 0.3, 1) 0.6s;
+}
+
+/* Ambient motion, only in the scene on screen. */
+.story-scene :is(.sway, .spin, .drift, .bob, .orbit) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.story-scene .sway {
+  transform-origin: 50% 100%;
+}
+.story-scene.is-active .sway {
+  animation: story-sway 3.6s ease-in-out infinite;
+}
+.story-scene.is-active .spin {
+  animation: story-spin 40s linear infinite;
+}
+.story-scene.is-active .spin-slow {
+  animation-duration: 90s;
+}
+.story-scene.is-active .drift {
+  animation: story-drift 4.2s ease-out infinite;
+}
+.story-scene.is-active .wave {
+  animation: story-wave 5s ease-in-out infinite;
+}
+.story-scene.is-active .wave-rev {
+  animation-direction: reverse;
+}
+.story-scene.is-active .bob {
+  animation: story-bob 2.6s ease-in-out infinite;
+}
+.story-scene.is-active .cloud {
+  animation: story-cloud 9s ease-in-out infinite;
+}
+.story-scene.is-active .glow {
+  animation: story-glow 2.4s ease-in-out infinite;
+}
+.story-scene.is-active .orbit {
+  animation: story-spin 5s linear infinite;
+}
+.story-scene.is-active .sky {
+  animation: story-sky 5s linear infinite;
+}
+.story-scene .stars {
+  opacity: 0;
+}
+.story-scene.is-active .stars {
+  animation: story-stars 5s linear infinite;
+}
+
+/* Paused by the visitor, finished, or scrolled away: hold every motion. */
+.story[data-paused] .story-scene *,
+.story[data-paused] .story-progress {
+  animation-play-state: paused;
+}
+
+@keyframes story-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes story-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes story-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes story-drift {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(40px, -170px) scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes story-wave {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-36px);
+  }
+}
+@keyframes story-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.6deg);
+  }
+}
+@keyframes story-cloud {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(40px);
+  }
+}
+@keyframes story-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes story-sky {
+  0%,
+  100% {
+    fill: #a9c8d8;
+  }
+  25% {
+    fill: #e7a56b;
+  }
+  50% {
+    fill: #26314a;
+  }
+  75% {
+    fill: #d99a8a;
+  }
+}
+@keyframes story-stars {
+  0%,
+  32%,
+  68%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-scene,
+  .story-scene .pl,
+  .story-scene .voyage {
+    transition: none !important;
+  }
+  .story-scene *,
+  .story-progress {
+    animation: none !important;
+  }
+}

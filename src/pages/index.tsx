@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Seo from "@/components/Seo";
+import SpeyStory from "@/components/SpeyStory";
 import { featuredBrand } from "@/data/brands";
 import { offices } from "@/data/offices";
 import { SITE_URL, useLocale, useT } from "@/i18n";
@@ -89,23 +90,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured brand */}
-      <section className="bg-sand/60 py-20 sm:py-28">
+      {/* Featured brand: the SPEY story */}
+      <section id="spey-story" className="scroll-mt-20 bg-ink py-20 text-cream sm:py-28">
         <div className="container-x">
-        <div className="grid overflow-hidden rounded-2xl bg-ink text-cream lg:grid-cols-2">
-          <div className="relative flex min-h-[280px] flex-col items-center justify-center gap-3 p-10 text-center sm:min-h-[360px]">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(176,141,87,0.35),transparent_60%)]"
-            />
-            <span className="font-wordmark relative text-6xl tracking-[0.25em] text-amber sm:text-7xl">{brand.name}</span>
-            <span className="relative text-xs tracking-[0.3em] text-cream/60 uppercase">{brand.kind.en}</span>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">{h.featuredEyebrow}</p>
+              <h2 className="font-display mt-4 text-3xl leading-tight sm:text-4xl">{h.story.title}</h2>
+            </div>
+            <p className="leading-relaxed text-cream/70 lg:col-span-5">{h.story.intro}</p>
           </div>
-          <div className="flex flex-col justify-center gap-6 border-t border-cream/10 p-10 sm:p-14 lg:border-t-0 lg:border-l">
-            <p className="eyebrow">{h.featuredEyebrow}</p>
-            <h2 className="font-wordmark text-4xl">{brand.name}</h2>
-            <p className="leading-relaxed text-cream/75">{brand.description[locale]}</p>
-            <dl className="grid grid-cols-2 gap-6 border-y border-cream/10 py-5 text-sm">
+
+          <div className="mt-10">
+            <SpeyStory />
+          </div>
+
+          <div className="mt-14 grid gap-8 border-t border-cream/10 pt-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <span className="font-wordmark text-3xl tracking-[0.2em] text-amber">{brand.name}</span>
+              <p className="mt-3 leading-relaxed text-cream/75">{brand.description[locale]}</p>
+            </div>
+            <dl className="grid grid-cols-2 gap-6 text-sm lg:col-span-4">
               <div>
                 <dt className="text-cream/50">{h.originLabel}</dt>
                 <dd className="mt-1">{brand.origin[locale]}</dd>
@@ -115,13 +120,13 @@ export default function Home() {
                 <dd className="mt-1">{brand.kind[locale]}</dd>
               </div>
             </dl>
-            <div>
+            <div className="lg:col-span-3 lg:text-right">
               <Link href="/contact" className="btn-primary">
                 {h.featuredCta}
               </Link>
             </div>
           </div>
-        </div>
+          <p className="mt-8 text-xs text-cream/50">{t.footer.responsible}</p>
         </div>
       </section>
 

@@ -226,3 +226,37 @@ describe("no age gate", () => {
     }
   });
 });
+
+const STORY = {
+  en: {
+    title: "The SPEY story: from barley to Vietnam",
+    scenes: ["Barley", "Malting and fermenting", "Copper pot stills", "Oak casks", "SPEY", "To Vietnam"],
+    cta: "Ask about SPEY",
+  },
+  vi: {
+    title: "Câu chuyện SPEY: từ lúa mạch đến Việt Nam",
+    scenes: ["Lúa mạch", "Mạch nha và lên men", "Nồi chưng cất bằng đồng", "Thùng gỗ sồi", "SPEY", "Đến Việt Nam"],
+    cta: "Hỏi về SPEY",
+  },
+  "zh-TW": {
+    title: "SPEY 的故事：從大麥到越南",
+    scenes: ["大麥", "製麥與發酵", "銅製壺式蒸餾器", "橡木桶", "SPEY", "來到越南"],
+    cta: "詢問 SPEY",
+  },
+};
+
+describe("spey story", () => {
+  for (const [prefix, locale] of LOCALES) {
+    it(`home ${prefix || "/"} tells the SPEY story in six localized, illustrated scenes`, async () => {
+      const body = await html(prefix || "/");
+      const start = body.indexOf('id="spey-story"');
+      assert.ok(start > 0, "story section");
+      const section = body.slice(start, body.indexOf("</section>", start));
+      assert.ok(section.includes(STORY[locale].title), "story title");
+      for (const title of STORY[locale].scenes) assert.ok(section.includes(title), `scene title ${title}`);
+      assert.equal((section.match(/data-scene="/g) || []).length, 6, "six illustrated scenes");
+      assert.match(section, /<svg[^>]*aria-hidden="true"/, "illustration is decorative");
+      assert.ok(section.includes(STORY[locale].cta), "inquiry CTA");
+    });
+  }
+});
